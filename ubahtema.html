@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle Tema</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            color: #222;
+            text-align: center;
+            padding: 50px;
+            transition: 0.3s;
+        }
+        
+        .dark-mode {
+            background-color: #111827;
+            color: #f0f0f0;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2563eb;
+            color: #fff;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>Belajar DOM dan Event</h1>
+    <p>Klik tombol dibawah untuk mengubah tema halaman</p>
+    <button id="toggleTema">Ubah Tema</button>
+    
+    <script>
+        const toggleTema = document.querySelector('#toggleTema');
+        const body = document.body;
+        
+        toggleTema.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+        });
+        
+        if (bodt.classList.contains('dark-mode')) {
+            toggleTema.textContent = 'Ubah ke Tema Terang';
+        } else {
+            toggleTema.textContent = 'Ubah ke Tema Gelap';
+        }
+    </script>
+</body>
+</html>
