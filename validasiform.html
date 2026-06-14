@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validasi Form DOM</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            padding: 40px;
+        }
+        
+        .container{
+            max-width: 500px;
+            margin: auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1{
+            text-align:center;
+            color: #1e293b;
+        }
+        
+        label{
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
+        input, select{
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius:8px;
+            box-sizing: border-box;
+        }
+        
+        button{
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        button:hover{
+            background-color: #1d4ed8;
+        }
+        
+        #pesan{
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Form Pendaftaran</h1>
+        
+        <form id="formPendaftaran">
+            <label for="nama">Nama:</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap">
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Masukkan email">
+            
+            <label for="prodi">Program Studi:</label>
+            <select id="prodi" name="prodi">
+                <option value="">Pilih program studi</option>
+                <option value="Teknik Informatika">Teknik Informatika</option>
+                <option value="Sistem Informasi">Sistem Informasi</option>
+                <option value="Teknik Komputer">Teknik Komputer</option>
+            
+            </select>
+            <button type="submit">Daftar</button>
+        </form>
+        
+        <p id="pesan"></p>
+    </div>
+    
+    <script>
+        const formPendaftaran = document.querySelector('#formPendaftaran');
+        const nama = document.querySelector('#nama');
+        const email = document.querySelector('#email');
+        const prodi = document.querySelector('#prodi');
+        const pesan = document.querySelector('#pesan');
+        
+        formPendaftaran.addEventListener("submit", function(event){
+            event.preventDefault();
+            
+            if (nama.value === "" || email.value === "" || prodi.value === "") {
+                pesan.textContent = "Semua field harus diisi!";
+                pesan.style.color = "red";
+            } else {
+                pesan.textContent = "Pendaftaran berhasil!";
+                pesan.style.color = "green";
+                formPendaftaran.reset();
+            }
+        });
+    </script>
+</body>
+</html>
