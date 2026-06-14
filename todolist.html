@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List DOM</title>
+    
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #e0f2fe;
+            padding: 40px;
+        }
+        
+        .container{
+            max-width: 500px;
+            margin: auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1{
+            text-align:center;
+        }
+        
+        .input-group{
+            display: flex;
+            gap: 10px;
+        }
+        
+        input{
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+        
+        button{
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #0369a1;
+            color: #fff;
+            cursor: pointer;
+        }
+        
+        button:hover{
+            background-color: #0284c7;
+        }
+        
+        ul {
+            padding-left: 0;
+            margin-top: 20px;
+        }
+        
+        li{
+            list-style: none;
+            background-color: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .hapus{
+            background-color: #dc2626;
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+        
+        .hapus:hover{
+            background-color: #b91c1c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> To-do List</h1>
+        
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Masukkan tugas...">
+            <button id="btn_addTask">Tambah</button>
+        </div>
+        
+        <ul id="listTask"></ul>
+    </div>
+    
+    <script>
+        const taskInput = document.querySelector("#taskInput");
+        const btn_addTask = document.querySelector("#btn_addTask");
+        const listTask = document.querySelector("#listTask");
+        
+        btn_addTask.addEventListener("click", function(){
+            const taskText = taskInput.value.trim();
+            
+            if (taskText === ""){
+                alert("Tugas tidak boleh kosong!");
+                return;
+            }
+            
+            const li = document.createElement("li");
+            li.textContent = taskText;
+            
+            const btn_hapus = document.createElement("button");
+            btn_hapus.textContent = "Hapus";
+            btn_hapus.classList.add("hapus");
+            
+            btn_hapus.addEventListener("click", function()
+            {
+                li.remove();
+            });
+            
+            li.append(btn_hapus);
+            listTask.append(li);
+            
+            taskInput.value = "";
+            taskInput.focus();
+        });
+    </script>
+</body>
+</html>
